@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer base {
+  :root {
+    --background: 30 20% 97%;
+    --foreground: 330 57% 16%;
+    --card: 0 0% 100%;
+    --card-foreground: 330 57% 16%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 330 57% 16%;
+    --primary: 340 84% 66%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 30 30% 95%;
+    --secondary-foreground: 330 57% 16%;
+    --muted: 30 15% 93%;
+    --muted-foreground: 330 20% 45%;
+    --accent: 36 100% 65%;
+    --accent-foreground: 330 57% 16%;
+    --destructive: 0 69% 67%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 30 15% 88%;
+    --input: 30 15% 88%;
+    --ring: 340 84% 66%;
+    --chart-1: 340 84% 66%;
+    --chart-2: 36 100% 65%;
+    --chart-3: 0 69% 67%;
+    --chart-4: 330 57% 16%;
+    --chart-5: 30 30% 95%;
+    --radius: 0.75rem;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 340 84% 66%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 340 84% 66%;
+
+    --sweetcraft-dark: #42122A;
+    --sweetcraft-pink: #F06292;
+    --sweetcraft-orange: #FFB74D;
+    --sweetcraft-coral: #E57373;
+    --sweetcraft-gradient: linear-gradient(to right, #F06292, #FFB74D);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom scrollbar for category filters */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Intro video animations */
+@keyframes fadeInScale {
+  0% { opacity: 0; transform: scale(0.8); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes slideUp {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 40px rgba(240, 98, 146, 0.3); }
+  50% { box-shadow: 0 0 80px rgba(255, 183, 77, 0.5); }
+}
+@keyframes fadeOut {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.animate-fade-in-scale {
+  animation: fadeInScale 0.8s ease-out forwards;
+}
+.animate-slide-up {
+  animation: slideUp 0.6s ease-out forwards;
+}
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradientShift 3s ease infinite;
+}
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+.animate-fade-out {
+  animation: fadeOut 0.6s ease-in forwards;
+}
