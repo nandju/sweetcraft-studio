@@ -36,6 +36,7 @@ export function IntroVideo({ onComplete }: IntroVideoProps) {
       <video
         ref={videoRef}
         autoPlay
+        muted
         playsInline
         className="w-full h-full"
         style={{

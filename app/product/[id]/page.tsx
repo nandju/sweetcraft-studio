@@ -10,9 +10,7 @@ import {
   CheckCircle,
   XCircle,
   ShoppingCart,
-  Palette,
   Star,
-  Heart,
 } from "lucide-react"
 import { getProduct, formatCFA } from "@/lib/products"
 import { useCart, type CartItem } from "@/lib/cart-context"
@@ -52,7 +50,6 @@ export default function ProductPage({ params }: { params: Promise<{ id: string }
     )
   }
 
-  // Simulate gallery images (same image from different angles)
   const galleryImages = [product.image, product.image, product.image]
 
   const handleAddToCart = () => {
@@ -137,7 +134,7 @@ export default function ProductPage({ params }: { params: Promise<{ id: string }
 
             <p className="text-sm text-muted-foreground mb-4">{product.location}</p>
 
-            {/* Rating placeholder */}
+            {/* Rating */}
             <div className="flex items-center gap-1 mb-6">
               {[1, 2, 3, 4, 5].map((s) => (
                 <Star
@@ -188,7 +185,7 @@ export default function ProductPage({ params }: { params: Promise<{ id: string }
               </div>
             </div>
 
-            {/* Flavors / Sizes if available */}
+            {/* Flavors / Sizes */}
             {product.flavors && (
               <div className="mb-4">
                 <h3 className="text-sm font-semibold text-foreground mb-2">
@@ -225,40 +222,28 @@ export default function ProductPage({ params }: { params: Promise<{ id: string }
               </div>
             )}
 
-            {/* Action Buttons */}
-            <div className="flex flex-col gap-3">
-              {product.customizable && (
-                <Link
-                  href={`/customize/${product.id}`}
-                  className="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl font-semibold text-white transition-opacity hover:opacity-90"
-                  style={{ background: "var(--sweetcraft-gradient)" }}
-                >
-                  <Palette className="w-5 h-5" />
-                  Personnaliser
-                </Link>
+            {/* Action Button */}
+            <button
+              onClick={handleAddToCart}
+              disabled={added}
+              className={`flex items-center justify-center gap-2 w-full py-3.5 rounded-xl font-semibold border-2 transition-all ${
+                added
+                  ? "border-green-500 bg-green-50 text-green-700"
+                  : "border-foreground bg-foreground text-card hover:opacity-90"
+              }`}
+            >
+              {added ? (
+                <>
+                  <CheckCircle className="w-5 h-5" />
+                  Ajoute au panier
+                </>
+              ) : (
+                <>
+                  <ShoppingCart className="w-5 h-5" />
+                  Ajouter au panier
+                </>
               )}
-              <button
-                onClick={handleAddToCart}
-                disabled={added}
-                className={`flex items-center justify-center gap-2 w-full py-3.5 rounded-xl font-semibold border-2 transition-all ${
-                  added
-                    ? "border-green-500 bg-green-50 text-green-700"
-                    : "border-foreground bg-foreground text-card hover:opacity-90"
-                }`}
-              >
-                {added ? (
-                  <>
-                    <CheckCircle className="w-5 h-5" />
-                    Ajoute au panier
-                  </>
-                ) : (
-                  <>
-                    <ShoppingCart className="w-5 h-5" />
-                    Ajouter au panier
-                  </>
-                )}
-              </button>
-            </div>
+            </button>
           </div>
         </div>
       </main>
