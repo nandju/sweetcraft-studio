@@ -7,6 +7,7 @@ import { Navbar } from "@/components/navbar"
 import { CategoryFilters } from "@/components/category-filters"
 import { ProductGrid } from "@/components/product-grid"
 import { SiteFooter } from "@/components/site-footer"
+import { CustomizeFab } from "@/components/customize-fab"
 
 export default function Home() {
   const [introState, setIntroState] = useState<"loading" | "playing" | "done">("loading")
@@ -77,6 +78,9 @@ export default function Home() {
 
       {/* Footer */}
       <SiteFooter />
+
+      {/* Floating Customize CTA */}
+      <CustomizeFab />
     </div>
   )
 }
